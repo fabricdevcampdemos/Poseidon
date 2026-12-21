@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/variables/1.0.0/schema.json",
+  "variables": [
+    {
+      "name": "adls_server",
+      "note": "some note",
+      "type": "String",
+      "value": "https://fabricdevcampdemos.dfs.core.windows.net/"
+    },
+    {
+      "name": "adls_container_name",
+      "note": "some note",
+      "type": "String",
+      "value": "sampledata"
+    },
+    {
+      "name": "adls_container_path",
+      "note": "some note",
+      "type": "String",
+      "value": "/productsales/dev/"
+    },
+    {
+      "name": "adls_path",
+      "note": "some note",
+      "type": "String",
+      "value": "sampledata/productsales/dev/"
+    },
+    {
+      "name": "adls_full_path",
+      "note": "some note",
+      "type": "String",
+      "value": "https://fabricdevcampdemos.dfs.core.windows.net/sampledata/productsales/dev/"
+    },
+    {
+      "name": "adls_connection_id",
+      "note": "some note",
+      "type": "String",
+      "value": "4e12a3c2-a01c-4716-85fd-d13769f73d8a"
+    },
+    {
+      "name": "adls_connection",
+      "note": "some note",
+      "type": "ConnectionReference",
+      "value": {
+        "connectionId": "4e12a3c2-a01c-4716-85fd-d13769f73d8a"
+      }
+    }
+  ]
+}
