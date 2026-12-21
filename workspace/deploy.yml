@@ -1,0 +1,27 @@
+core:
+    workspace_id:
+        dev: "b210d195-73e2-4000-b417-1176d3a67190"
+        test: "c48e1a83-f261-4e69-93cb-28d88f24ee68"
+        prod: "443c835c-b637-467b-b493-01a8f1768d24"
+
+    repository_directory: "."
+
+    item_types_in_scope: [ 
+      "DeploymentPlan", 
+      "SemanticModel", 
+      "Report", 
+      "Lakehouse", 
+      "Notebook", 
+      "VariableLibrary" 
+    ]    
+
+features:
+  - enable_experimental_features
+  - enable_bulk_publish
+  - enable_lakehouse_unpublish
+
+publish:
+  enabled: true
+  deployment_plan:
+    test: 'deploy_to_test'
+    prod: 'deploy_to_prod'
