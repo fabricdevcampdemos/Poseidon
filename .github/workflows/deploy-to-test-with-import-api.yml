@@ -1,0 +1,51 @@
+name: Deploy to [test] with Bulk Import API
+run-name: Deploy to [test] workspace with Bulk Import API
+
+on:
+    workflow_dispatch:
+
+jobs:
+    deployment-job:
+      name: Deploy to [test] Workspace with Bulk Import API
+      runs-on: ubuntu-latest
+      environment: test
+
+      steps:
+        - name: Check out the code
+          uses: actions/checkout@v7
+
+        - name: Set up Python
+          uses: actions/setup-python@v7
+          with:
+            python-version: "3.12"
+
+        - name: Install Python SDK for Fabric REST APIs
+          run: |
+              pip install microsoft-fabric-api -q
+
+        - name: Install  fabric-cicd
+          run: |
+              pip install fabric-cicd -q
+
+        - name: Install PyNaCl
+          run: |
+                pip install PyNaCl -q
+
+        - name: Deploy to [test] Workspace
+          env:
+              BRANCH_NAME: ${{ github.ref_name }}
+              GITHUB_WORKSPACE : $GITHUB_WORKSPACE
+              AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+              AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+              AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+              AZURE_STORAGE_SAS_TOKEN: ${{ secrets.AZURE_STORAGE_SAS_TOKEN }}
+              PERSONAL_ACCESS_TOKEN_GITHUB: ${{ secrets.PERSONAL_ACCESS_TOKEN_GITHUB }}
+              ORGANIZATION_GITHUB: ${{ vars.ORGANIZATION_GITHUB }}
+              FABRIC_CAPACITY_ID: ${{ vars.FABRIC_CAPACITY_ID }}         
+              ADMIN_USER_ID: ${{ vars.ADMIN_USER_ID }}
+              WORKSPACE_ADMIN_GROUP: ${{ vars.WORKSPACE_ADMIN_GROUP }}
+              WORKSPACE_ID_DEV: ${{ vars.WORKSPACE_ID_DEV }}
+              WORKSPACE_ID_TEST: ${{ vars.WORKSPACE_ID_TEST }}
+              WORKSPACE_ID_PROD: ${{ vars.WORKSPACE_ID_PROD }}
+          run: 
+              python 'src/deploy_to_test_with_import_api.py'
